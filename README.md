@@ -1,57 +1,140 @@
 <div align="center">
-  <img src="assets/icon.png" alt="Stits Blocker Logo" width="96" height="96" />
 
-  # Stits Blocker
+  <a href="https://github.com/pedrinhomt-cmd/stits-blocker/releases/latest">
+    <img src="assets/banner.png" alt="Stits Blocker — Open-Source Windows Focus Guardian & Local Wi-Fi DNS Blocker" width="100%" />
+  </a>
 
-  **Open-source Windows desktop focus guardian — block websites, `.exe` apps, and smartphones on your local Wi-Fi network.**
+  <br />
+  <br />
 
-  [![License: MIT](https://img.shields.io/badge/License-MIT-06B6D4.svg)](LICENSE)
-  [![Platform: Windows](https://img.shields.io/badge/Platform-Windows%2010%2F11-0284C7.svg)](#requirements)
-  [![Python: 3.11+](https://img.shields.io/badge/Python-3.11%2B-8B5CF6.svg)](#running-from-source)
+  [![CI Build](https://img.shields.io/github/actions/workflow/status/pedrinhomt-cmd/stits-blocker/ci.yml?style=for-the-badge&logo=githubactions&logoColor=white&label=CI%20Build)](https://github.com/pedrinhomt-cmd/stits-blocker/actions/workflows/ci.yml)
+  [![Latest Release](https://img.shields.io/github/v/release/pedrinhomt-cmd/stits-blocker?style=for-the-badge&color=06B6D4&logo=github&logoColor=white)](https://github.com/pedrinhomt-cmd/stits-blocker/releases/latest)
+  [![Downloads](https://img.shields.io/github/downloads/pedrinhomt-cmd/stits-blocker/total?style=for-the-badge&color=8B5CF6&logo=windows&logoColor=white)](https://github.com/pedrinhomt-cmd/stits-blocker/releases)
+  [![License: MIT](https://img.shields.io/github/license/pedrinhomt-cmd/stits-blocker?style=for-the-badge&color=10B981)](LICENSE)
+  [![Stars](https://img.shields.io/github/stars/pedrinhomt-cmd/stits-blocker?style=for-the-badge&color=F59E0B)](https://github.com/pedrinhomt-cmd/stits-blocker/stargazers)
 
-  **English** | [Português (Brasil)](README.pt-BR.md)
+  <br />
+
+  [![Download for Windows](https://img.shields.io/badge/Download_StitsBlocker.exe-Windows_10%2F11-0284C7?style=for-the-badge&logo=windows11&logoColor=white)](https://github.com/pedrinhomt-cmd/stits-blocker/releases/latest/download/StitsBlocker.exe)
+
+  <p>
+    <strong>English</strong> &nbsp;•&nbsp;
+    <a href="README.pt-BR.md">Português (Brasil)</a>
+  </p>
+
+  <p>
+    <a href="#-why-stits-blocker">Why Stits Blocker?</a> &nbsp;·&nbsp;
+    <a href="#-interface-preview">Preview</a> &nbsp;·&nbsp;
+    <a href="#-how-it-works">Architecture</a> &nbsp;·&nbsp;
+    <a href="#-quick-start">Quick Start</a> &nbsp;·&nbsp;
+    <a href="#-blocking-smartphones-on-wi-fi">Wi-Fi Mobile DNS</a> &nbsp;·&nbsp;
+    <a href="#-roadmap">Roadmap</a>
+  </p>
+
 </div>
 
 ---
 
-## Overview
+## ✨ What is Stits Blocker?
 
-**Stits Blocker** is a lightweight, local-first desktop application for Windows built with Python and CustomTkinter. It helps eliminate distractions by combining four layers of control in a single interface:
+**Stits Blocker** is a fast, **100% local, open-source** focus guardian for Windows. Instead of relying on fragile browser extensions that can be bypassed in incognito mode or another browser, Stits Blocker works at the **OS and local network level** — blocking distracting websites, desktop `.exe` applications, and even smartphones connected to your Wi-Fi from a single desktop interface.
 
-1. **Website & Social Media Blocker** — Atomically manages `C:\Windows\System32\drivers\etc\hosts`, expands common mobile/API subdomains (`m.`, `api.`, `web.whatsapp.com`, `youtu.be`, etc.), and runs an instant Windows DNS flush.
-2. **Desktop Application Blocker (`.exe`)** — Monitors running processes in real time (`psutil`) to terminate blocked apps and optionally enforces outbound **Windows Firewall** rules.
-3. **Local Wi-Fi DNS Server (Smartphones & LAN Devices)** — Runs an embedded UDP DNS server (`dnslib`) on port `53` so phones, tablets, and other devices on your Wi-Fi network share the exact same blocklist, with live query logs and counters.
-4. **Focus / Pomodoro Mode & System Tray** — Timed focus sessions, Light/Dark/Windows appearance modes, automatic `hosts` backup/restore, and quick Block All / Unblock All controls from the system tray.
-
-> **100% Local & Private:** No accounts, no cloud sync, no telemetry. All settings and backups are stored locally in `%LOCALAPPDATA%\StitsBlocker`.
+> [!IMPORTANT]
+> **Zero cloud. Zero accounts. Zero telemetry.** Every rule, log, and backup stays exclusively on your PC (`%LOCALAPPDATA%\StitsBlocker`).
 
 ---
 
-## Features
+## 🖥️ Interface Preview
 
-- **One-click presets** for popular distractions: Instagram, Facebook, TikTok, YouTube, X (Twitter), WhatsApp Web, Reddit, Twitch, Netflix, Discord, Pinterest, betting sites, plus desktop apps (Discord, Telegram, Spotify, Steam, Roblox, Epic Games).
-- **Custom domains & apps** with automatic URL normalization (paste any full URL like `https://www.instagram.com/reels/...` and it normalizes to `instagram.com`).
-- **Process Guard + Firewall rules** to block desktop executables completely or cut their network access.
-- **Built-in DNS server** forwarding allowed requests to `1.1.1.1` / `8.8.8.8` and blocking listed domains (and subdomains) across your local Wi-Fi.
-- **Automatic safety backup** of your original Windows `hosts` file (`hosts.stits_original`) with one-click restoration.
-- **System Tray background mode** so closing the window keeps protection active quietly near the clock.
+<div align="center">
+  <img src="assets/preview.png" alt="Stits Blocker Desktop Interface Preview" width="96%" />
+</div>
 
 ---
 
-## Requirements
+## ⚡ Why Stits Blocker?
 
-- **OS:** Windows 10 or Windows 11 (Administrator / UAC privileges required for `hosts`, Firewall rules, and UDP port 53)
-- **Python:** 3.11 or newer (only needed if running from source or building the `.exe`)
+| Capability | **Stits Blocker** | Browser Extensions | Manual `hosts` Editing |
+| :--- | :---: | :---: | :---: |
+| Works across **all browsers** & incognito mode | ✅ | ❌ | ✅ |
+| Auto-expands mobile & API subdomains (`m.`, `api.`, `youtu.be`) | ✅ | ⚠️ Partial | ❌ Manual |
+| Instant Windows DNS cache flush | ✅ | ❌ | ❌ Manual |
+| Blocks **desktop `.exe` apps** (Process Guard + Windows Firewall) | ✅ | ❌ | ❌ |
+| Blocks **smartphones & tablets on Wi-Fi** (built-in DNS `:53`) | ✅ | ❌ | ❌ |
+| One-click presets & **Focus / Pomodoro timer** | ✅ | ⚠️ Partial | ❌ |
+| Automatic `hosts` backup & one-click restore | ✅ | N/A | ❌ |
+| 100% local, open-source & free (MIT) | ✅ | ⚠️ Varies | ✅ |
 
 ---
 
-## Quick Start
+## 🛡️ Core Capabilities
 
-### Option 1: Download Standalone Executable
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🌐 Website & Social Media Blocker</h3>
+      <p>Atomically writes managed rules inside <code>C:\Windows\System32\drivers\etc\hosts</code>, normalizes pasted URLs automatically, expands common subdomains, and flushes Windows DNS immediately.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>💻 Desktop App Blocker (.exe)</h3>
+      <p>Monitors running processes in real time via <code>psutil</code> to close blocked apps automatically and supports outbound <strong>Windows Firewall</strong> rules per executable.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>📡 Embedded Wi-Fi DNS Server</h3>
+      <p>Runs a lightweight UDP DNS server (<code>dnslib</code>) on port <code>53</code> so smartphones and devices on your Wi-Fi inherit your blocklist, while forwarding clean traffic to <code>1.1.1.1</code> / <code>8.8.8.8</code>.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>⏱️ Focus Mode, Themes & System Tray</h3>
+      <p>Includes a built-in Focus/Pomodoro timer, Light/Dark/System themes, live activity logs, automatic <code>hosts</code> backups, and quick Block/Unblock All tray controls.</p>
+    </td>
+  </tr>
+</table>
 
-Download the latest `StitsBlocker.exe` from the [Releases](https://github.com/pedrinhomt-cmd/stits-blocker/releases) page and run it. Windows will prompt for Administrator elevation (UAC).
+---
 
-### Option 2: Running from Source
+## 🧩 Built-in One-Click Presets
+
+| Category | Included Presets |
+| :--- | :--- |
+| **Social Media** | Instagram, Facebook & Messenger, TikTok, X (Twitter), Reddit, Pinterest |
+| **Video & Streaming** | YouTube (+ `m.youtube.com`, `youtu.be`, `music.youtube.com`), Twitch, Netflix |
+| **Messengers** | WhatsApp Web, Discord Web |
+| **Betting & Gambling** | Betting & casino presets (`bet365.com` & customizable custom domains) |
+| **Desktop Apps (`.exe`)** | Discord, Telegram, Spotify, Steam, Roblox Player, Epic Games Launcher |
+
+---
+
+## 🏗️ How It Works
+
+```mermaid
+flowchart LR
+    UI["Stits Blocker GUI<br/>(CustomTkinter + Tray)"] --> HOSTS["Hosts Core Engine<br/>(0.0.0.0 + DNS Flush)"]
+    UI --> GUARD["App Blocker<br/>(Process Guard + Firewall)"]
+    UI --> DNS["Local DNS Server<br/>(UDP :53 via dnslib)"]
+
+    HOSTS --> PC["Windows PC<br/>(All Browsers)"]
+    GUARD --> APPS["Desktop Apps<br/>(.exe Blocked)"]
+    PHONE["Smartphones & Tablets<br/>(Same Wi-Fi)"] --> DNS
+    DNS -- "Blocked Domain" --> DROP["0.0.0.0 / Blocked"]
+    DNS -- "Allowed Domain" --> UP["Upstream DNS<br/>(1.1.1.1 / 8.8.8.8)"]
+```
+
+---
+
+## 🚀 Quick Start
+
+### Option 1 — Download Ready-to-Use `.exe` (Recommended)
+
+1. Download **`StitsBlocker.exe`** from the [Latest Release](https://github.com/pedrinhomt-cmd/stits-blocker/releases/latest).
+2. *(Optional)* Verify integrity using the published `StitsBlocker.exe.sha256` checksum:
+   ```powershell
+   Get-FileHash .\StitsBlocker.exe -Algorithm SHA256
+   ```
+3. Run `StitsBlocker.exe` and accept the Windows Administrator (UAC) prompt.
+
+### Option 2 — Run from Source (Python 3.11+)
 
 ```powershell
 # 1. Clone the repository
@@ -69,52 +152,48 @@ pip install -r requirements.txt
 python src/app.py
 ```
 
----
-
-## Building the Windows `.exe`
-
-Stits Blocker includes an automated PyInstaller build script:
+### Option 3 — Build Your Own `.exe`
 
 ```powershell
 python build_exe.py
 ```
 
-The standalone executable will be generated at `dist/StitsBlocker.exe` with native UAC manifest elevation (`--uac-admin`).
-
-To regenerate the application icon assets (`assets/icon.ico` and `assets/icon.png`):
-
-```powershell
-python create_icon.py
-```
+The standalone executable is generated at `dist/StitsBlocker.exe` with native Windows UAC elevation (`--uac-admin`).
 
 ---
 
-## Blocking Sites on Smartphones (Wi-Fi DNS)
+## 📱 Blocking Smartphones on Wi-Fi
 
-1. Open the **DNS Wi-Fi** tab in Stits Blocker and enable the **Local DNS Server**.
-2. Note your PC's local IP address shown in the interface (for example, `192.168.1.100`).
-3. On your smartphone's Wi-Fi settings (same network as your PC), switch DNS from Automatic to **Manual / Static** and set the Primary DNS to your PC's local IP.
-4. Make sure Windows Firewall allows inbound UDP traffic on port `53` for your **Private** network profile.
+1. Open the **Wi-Fi DNS (Mobile)** tab in Stits Blocker and turn on the **Local DNS Server**.
+2. Check your PC's local IP displayed in the sidebar/panel (for example, `192.168.1.100`).
+3. On your smartphone's Wi-Fi settings (connected to the same network), set DNS to **Manual / Static** and enter your PC's local IP as the Primary DNS.
+4. Allow inbound **UDP port `53`** in Windows Firewall for your **Private** network profile.
 
-> **Tip:** Only enable the local DNS server on trusted home/private networks.
+> [!TIP]
+> Only enable the local DNS server on trusted home or private networks.
 
 ---
 
-## Architecture
+## 📂 Project Structure
 
 ```text
 stits-blocker/
+├── .github/
+│   ├── ISSUE_TEMPLATE/     # Bug report & Feature request forms
+│   └── workflows/          # Automated CI validation & Windows .exe Release builds
 ├── assets/
+│   ├── banner.png          # Repository hero & GitHub social preview (1280x640)
+│   ├── preview.png         # Desktop interface showcase
 │   ├── icon.ico            # Multi-resolution Windows icon
 │   └── icon.png            # PNG icon asset
 ├── src/
-│   ├── app.py              # CustomTkinter GUI & main controller
+│   ├── app.py              # CustomTkinter GUI & main application controller
 │   ├── blocker_core.py     # Hosts file engine, URL normalization & DNS flush
 │   ├── app_blocker.py      # Process watcher (psutil) & Windows Firewall rules
 │   ├── dns_server.py       # Embedded UDP DNS server (dnslib)
 │   ├── presets.py          # Curated one-click site & app presets
 │   ├── security.py         # UAC elevation & hosts backup/restore
-│   ├── storage.py          # Local JSON config persistence
+│   ├── storage.py          # Local JSON configuration persistence
 │   └── tray.py             # System tray icon & menu (pystray)
 ├── build_exe.py            # Automated PyInstaller build script
 ├── create_icon.py          # Programmatic icon generator
@@ -124,20 +203,36 @@ stits-blocker/
 
 ---
 
-## Security & Safety
+## 🗺️ Roadmap
 
-- Stits Blocker only edits lines strictly enclosed between `# >>> STITS_BLOCKER_START >>>` and `# <<< STITS_BLOCKER_END <<<` in your `hosts` file, preserving any pre-existing custom entries.
-- An automatic backup of your original `hosts` file is saved on first run in `%LOCALAPPDATA%\StitsBlocker\backups\hosts.stits_original`.
-- Read [SECURITY.md](SECURITY.md) for details on privilege usage and how to report vulnerabilities.
+- [x] Atomic Windows `hosts` blocker with subdomain expansion & DNS flush
+- [x] Desktop `.exe` process guard + Windows Firewall rules
+- [x] Embedded local Wi-Fi DNS server for smartphones & LAN devices
+- [x] Automated GitHub Actions CI & Windows `.exe` Release builds with SHA-256
+- [ ] Scheduled blocking profiles (e.g., work hours / study blocks)
+- [ ] Strict Focus Lock mode (prevent unblocking until timer expires)
+- [ ] English / Portuguese runtime UI language switcher
+- [ ] Custom blocklist import/export (`.txt` / `.json`)
+
+Have an idea? [Open a Feature Request](https://github.com/pedrinhomt-cmd/stits-blocker/issues/new?template=feature_request.yml)!
 
 ---
 
-## Contributing
+## 🔒 Security & Safety
 
-Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md) before submitting a pull request.
+- Stits Blocker only writes inside its delimited markers (`# >>> STITS_BLOCKER_START >>>` ... `# <<< STITS_BLOCKER_END <<<`), leaving all other entries in your `hosts` file untouched.
+- Your original `hosts` file is backed up automatically on first run to `%LOCALAPPDATA%\StitsBlocker\backups\hosts.stits_original` and can be restored in one click.
+- See [SECURITY.md](SECURITY.md) for privilege explanations and vulnerability reporting.
 
 ---
 
-## License
+## 🤝 Contributing & License
 
-This project is licensed under the **MIT License** — see [LICENSE](LICENSE) for details.
+Contributions, bug reports, new presets, and pull requests are always welcome! Read [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md) to get started.
+
+Licensed under the **[MIT License](LICENSE)**.
+
+<div align="center">
+  <br />
+  <strong>If Stits Blocker helps you stay focused, consider giving the repository a ⭐ on GitHub!</strong>
+</div>
