@@ -1,0 +1,61 @@
+name: CI - Validate & Build Windows Executable
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  validate-and-build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Syntax check all Python modules
+        run: |
+          python -m compileall -q src build_exe.py create_icon.py
+
+      - name: Run core logic smoke checks
+        run: |
+          python -c "
+          import sys
+          sys.path.insert(0, 'src')
+          from blocker_core import normalize_domain, get_expanded_subdomains
+          from dns_server import LocalDnsServer
+          from presets import PRESET_SITES, PRESET_APPS
+
+          assert normalize_domain('https://www.instagram.com/reels?id=1') == 'instagram.com'
+          assert 'm.youtube.com' in get_expanded_subdomains('youtube.com')
+          srv = LocalDnsServer()
+          srv.update_blocked_domains(['tiktok.com'])
+          assert srv.is_domain_blocked('www.tiktok.com.') is True
+          assert srv.is_domain_blocked('example.com.') is False
+          assert len(PRESET_SITES) > 0 and len(PRESET_APPS) > 0
+          print('Smoke checks passed!')
+          "
+
+      - name: Build Windows executable (PyInstaller)
+        run: python build_exe.py
+
+      - name: Upload Windows executable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: StitsBlocker-windows-exe
+          path: dist/StitsBlocker.exe
+          if-no-files-found: error
+          retention-days: 14
