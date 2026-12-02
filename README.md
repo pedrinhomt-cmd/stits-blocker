@@ -16,6 +16,7 @@
   <br />
 
   [![Download for Windows](https://img.shields.io/badge/Download_StitsBlocker.exe-Windows_10%2F11-0284C7?style=for-the-badge&logo=windows11&logoColor=white)](https://github.com/pedrinhomt-cmd/stits-blocker/releases/latest/download/StitsBlocker.exe)
+  [![Live Landing Page](https://img.shields.io/badge/Website_%26_Live_Simulator-GitHub_Pages-0F172A?style=for-the-badge&logo=githubpages&logoColor=22D3EE)](https://pedrinhomt-cmd.github.io/stits-blocker/)
 
   <p>
     <strong>English</strong> &nbsp;•&nbsp;

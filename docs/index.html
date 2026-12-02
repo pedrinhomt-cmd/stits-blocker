@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stits Blocker — Open-Source Windows Focus Guardian &amp; Local Wi-Fi DNS</title>
+  <meta
+    name="description"
+    content="Open-source Windows focus guardian — block websites via atomic hosts rules, terminate distracting .exe apps with Windows Firewall, and shield smartphones on your local Wi-Fi via an embedded DNS server."
+  />
+  <meta name="theme-color" content="#070B14" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Stits Blocker — Open-Source Windows Focus Guardian" />
+  <meta property="og:description" content="Block distracting websites, desktop .exe apps, and smartphones on your local Wi-Fi — 100% local, MIT open source." />
+  <meta property="og:url" content="https://pedrinhomt-cmd.github.io/stits-blocker/" />
+  <meta property="og:image" content="https://pedrinhomt-cmd.github.io/stits-blocker/assets/banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Stits Blocker — Windows Focus Guardian & Local Wi-Fi DNS" />
+  <meta name="twitter:image" content="https://pedrinhomt-cmd.github.io/stits-blocker/assets/banner.png" />
+
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-link">
+        <img src="assets/icon.png" alt="" width="34" height="34" />
+        <span>Stits Blocker</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#simulator" data-i18n="nav.simulator">Simulator</a>
+        <a href="#layers" data-i18n="nav.layers">Features</a>
+        <a href="#compare" data-i18n="nav.compare">Compare</a>
+        <a href="#wifi-dns" data-i18n="nav.wifi">Wi-Fi DNS</a>
+        <a href="#security" data-i18n="nav.faq">Security &amp; FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="lang-toggle" type="button" class="lang-toggle" aria-label="Mudar idioma para Português">
+          PT-BR
+        </button>
+        <a
+          href="https://github.com/pedrinhomt-cmd/stits-blocker/releases/latest/download/StitsBlocker.exe"
+          class="btn btn-primary btn-header-cta"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span data-i18n="nav.download">Download .exe</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <h1>
+            <span data-i18n="hero.h1.before">Focus without </span><span class="accent-text" data-i18n="hero.h1.accent">loopholes.</span>
+          </h1>
+
+          <div class="hero-right-copy">
+            <p class="hero-lead" data-i18n="hero.lead">
+              Free, open-source Windows guard that blocks websites at the OS hosts layer, stops desktop .exe apps with Firewall rules, and shields smartphones on your Wi-Fi via an embedded local DNS server.
+            </p>
+
+            <div class="hero-actions">
+              <a
+                href="https://github.com/pedrinhomt-cmd/stits-blocker/releases/latest/download/StitsBlocker.exe"
+                class="btn btn-primary"
+              >
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span data-i18n="hero.cta.download">Download StitsBlocker.exe</span>
+              </a>
+
+              <a
+                href="https://github.com/pedrinhomt-cmd/stits-blocker"
+                class="btn btn-secondary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.43-2.69 5.41-5.26 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                </svg>
+                <span data-i18n="hero.cta.github">View on GitHub</span>
+              </a>
+            </div>
+
+            <div class="hero-facts">
+              <span>Windows 10 / 11 • <span id="release-version">v1.0.0</span></span>
+              <span data-i18n="hero.note.local">MIT License • 100% Local • Zero Telemetry</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-stage">
+          <img
+            src="assets/preview.png"
+            alt="Stits Blocker Windows desktop interface showing one-click website blocking presets, active LAN DNS status, and live activity logs"
+            width="1280"
+            height="760"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Interactive Engine Simulator -->
+    <section id="simulator" class="section section--band">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2 data-i18n="sim.title">Test the blocking engine live</h2>
+          <p data-i18n="sim.desc">
+            Paste any distracting URL or toggle presets below. This runs the same domain normalization and subdomain expansion logic used by Stits Blocker on Windows.
+          </p>
+        </div>
+
+        <div class="sim-shell" data-reveal data-delay="60">
+          <div class="sim-controls">
+            <div>
+              <label for="sim-input" class="sim-label" data-i18n="sim.input.label">Paste a URL or domain to simulate</label>
+              <form id="sim-form" class="sim-form">
+                <input
+                  id="sim-input"
+                  type="text"
+                  class="sim-input"
+                  autocomplete="off"
+                  spellcheck="false"
+                  data-i18n-placeholder="sim.input.placeholder"
+                  placeholder="https://www.instagram.com/reels/xyz..."
+                />
+                <button type="submit" class="btn btn-primary" data-i18n="sim.input.btn">Block Domain</button>
+              </form>
+              <p class="sim-helper" data-i18n="sim.input.helper">
+                Automatically strips protocols, paths, ports, and expands mobile/API subdomains.
+              </p>
+            </div>
+
+            <div>
+              <span class="sim-label" data-i18n="sim.presets.label">Toggle built-in presets</span>
+              <div class="preset-chips" role="group" aria-label="Built-in site presets">
+                <button type="button" class="preset-chip" data-domain="instagram.com" aria-pressed="true">
+                  <span>Instagram</span><span class="chip-status">BLOCK</span>
+                </button>
+                <button type="button" class="preset-chip" data-domain="tiktok.com" aria-pressed="true">
+                  <span>TikTok</span><span class="chip-status">BLOCK</span>
+                </button>
+                <button type="button" class="preset-chip" data-domain="youtube.com" aria-pressed="true">
+                  <span>YouTube</span><span class="chip-status">BLOCK</span>
+                </button>
+                <button type="button" class="preset-chip" data-domain="x.com" aria-pressed="false">
+                  <span>X (Twitter)</span><span class="chip-status">OPEN</span>
+                </button>
+                <button type="button" class="preset-chip" data-domain="facebook.com" aria-pressed="false">
+                  <span>Facebook</span><span class="chip-status">OPEN</span>
+                </button>
+                <button type="button" class="preset-chip" data-domain="whatsapp.com" aria-pressed="false">
+                  <span>WhatsApp Web</span><span class="chip-status">OPEN</span>
+                </button>
+                <button type="button" class="preset-chip" data-domain="twitch.tv" aria-pressed="false">
+                  <span>Twitch</span><span class="chip-status">OPEN</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="sim-metrics">
+              <div class="sim-metric">
+                <div id="metric-base" class="sim-metric-val">3</div>
+                <div class="sim-metric-lbl" data-i18n="sim.metric.base">Base Domains</div>
+              </div>
+              <div class="sim-metric">
+                <div id="metric-entries" class="sim-metric-val sim-metric-val--danger">15</div>
+                <div class="sim-metric-lbl" data-i18n="sim.metric.entries">Hosts Entries</div>
+              </div>
+              <div class="sim-metric">
+                <div id="metric-dns" class="sim-metric-val sim-metric-val--success">6</div>
+                <div class="sim-metric-lbl" data-i18n="sim.metric.dns">LAN DNS Rules</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-output">
+            <div class="sim-output-bar">
+              <div class="sim-tabs" role="tablist" aria-label="Simulator output view">
+                <button type="button" class="sim-tab" role="tab" data-tab="hosts" aria-selected="true" data-i18n="sim.tab.hosts">
+                  Windows hosts
+                </button>
+                <button type="button" class="sim-tab" role="tab" data-tab="dns" aria-selected="false" data-i18n="sim.tab.dns">
+                  Wi-Fi DNS :53 Log
+                </button>
+              </div>
+              <button id="sim-copy-btn" type="button" class="sim-copy-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span data-i18n="sim.copy">Copy</span>
+              </button>
+            </div>
+            <pre id="sim-code" class="sim-code" aria-live="polite"># &gt;&gt;&gt; STITS_BLOCKER_START &gt;&gt;&gt;
+0.0.0.0 instagram.com
+0.0.0.0 www.instagram.com
+0.0.0.0 tiktok.com
+0.0.0.0 youtube.com
+# &lt;&lt;&lt; STITS_BLOCKER_END &lt;&lt;&lt;</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Composed Product Showcase (3 Alternating Splits with Real App Screens) -->
+    <section id="layers" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2 data-i18n="layers.title">Engineered beyond browser extensions</h2>
+          <p data-i18n="layers.desc">
+            Browser add-ons fail in incognito mode or another browser. Stits Blocker works across Windows processes, Firewall rules, and your local Wi-Fi network.
+          </p>
+        </div>
+
+        <div class="feature-stack">
+          <article class="feature-split" data-reveal>
+            <div class="feature-copy">
+              <h3 data-i18n="layers.apps.title">Stop distracting .exe apps and games</h3>
+              <p data-i18n="layers.apps.desc">
+                A real-time process watcher powered by psutil closes blocked desktop apps the moment they launch, paired with optional Windows Firewall outbound rules for full isolation.
+              </p>
+              <ul class="feature-points">
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span data-i18n="layers.apps.p1">One-click presets for Discord, Telegram, Spotify, Steam, Roblox, and Epic Games</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span data-i18n="layers.apps.p2">Add any running Windows executable or browse any local .exe path</span>
+                </li>
+              </ul>
+            </div>
+            <div class="feature-media">
+              <img
+                src="assets/preview-apps.png"
+                alt="Stits Blocker Desktop Application Blocker screen showing active process termination and Windows Firewall rules for Discord and Steam"
+                width="960"
+                height="600"
+                loading="lazy"
+              />
+            </div>
+          </article>
+
+          <article class="feature-split feature-split--reverse" data-reveal>
+            <div class="feature-copy">
+              <h3 data-i18n="layers.dns.title">Shield smartphones over local Wi-Fi</h3>
+              <p data-i18n="layers.dns.desc">
+                Switch on the embedded UDP port 53 DNS resolver (dnslib) so phones and tablets on your network inherit your exact blocklist while clean traffic forwards to 1.1.1.1 and 8.8.8.8.
+              </p>
+              <ul class="feature-points">
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span data-i18n="layers.dns.p1">Zero mobile app installation or third-party VPN profiles required</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span data-i18n="layers.dns.p2">Live per-device query stream with instant blocked counters</span>
+                </li>
+              </ul>
+            </div>
+            <div class="feature-media">
+              <img
+                src="assets/preview-dns.png"
+                alt="Stits Blocker embedded Local Wi-Fi DNS Server showing connected devices, blocked mobile queries, and upstream forwarding"
+                width="960"
+                height="600"
+                loading="lazy"
+              />
+            </div>
+          </article>
+
+          <article class="feature-split" data-reveal>
+            <div class="feature-copy">
+              <h3 data-i18n="layers.focus.title">Focus sessions with safe hosts restore</h3>
+              <p data-i18n="layers.focus.desc">
+                Run timed deep-work Pomodoro sessions while Stits Blocker stays quiet in your Windows System Tray. Your original hosts file is backed up automatically on first launch.
+              </p>
+              <ul class="feature-points">
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span data-i18n="layers.focus.p1">Quick Block All / Unblock All menu right from the Windows taskbar tray</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span data-i18n="layers.focus.p2">One-click restoration of your original Windows hosts file at any time</span>
+                </li>
+              </ul>
+            </div>
+            <div class="feature-media">
+              <img
+                src="assets/preview-focus.png"
+                alt="Stits Blocker Focus Pomodoro timer, automatic hosts backup location, and Windows System Tray background status"
+                width="960"
+                height="600"
+                loading="lazy"
+              />
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section id="compare" class="section section--band">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2 data-i18n="compare.title">How Stits Blocker compares</h2>
+          <p data-i18n="compare.desc">A direct look at OS and LAN defense versus common Windows workarounds.</p>
+        </div>
+
+        <table class="compare-table" data-reveal data-delay="60">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="compare.th.cap">Capability</th>
+              <th scope="col" class="col-featured">Stits Blocker</th>
+              <th scope="col" data-i18n="compare.th.ext">Browser Extensions</th>
+              <th scope="col" data-i18n="compare.th.hosts">Manual hosts File</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="compare.r1">Works in all browsers &amp; incognito mode</td>
+              <td class="col-featured" data-col="Stits Blocker"><span class="status-yes" data-i18n="compare.yes">Included</span></td>
+              <td data-col="Extensions"><span class="status-no" data-i18n="compare.no">No</span></td>
+              <td data-col="Manual hosts"><span class="status-yes" data-i18n="compare.yes">Included</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="compare.r2">Auto-expands m., api., and short-link subdomains</td>
+              <td class="col-featured" data-col="Stits Blocker"><span class="status-yes" data-i18n="compare.yes">Included</span></td>
+              <td data-col="Extensions"><span class="status-partial" data-i18n="compare.partial">Partial</span></td>
+              <td data-col="Manual hosts"><span class="status-no" data-i18n="compare.manual">Manual</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="compare.r3">Instant Windows DNS cache flush</td>
+              <td class="col-featured" data-col="Stits Blocker"><span class="status-yes" data-i18n="compare.yes">Included</span></td>
+              <td data-col="Extensions"><span class="status-no" data-i18n="compare.no">No</span></td>
+              <td data-col="Manual hosts"><span class="status-no" data-i18n="compare.manual">Manual</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="compare.r4">Blocks desktop .exe applications + Firewall</td>
+              <td class="col-featured" data-col="Stits Blocker"><span class="status-yes" data-i18n="compare.yes">Included</span></td>
+              <td data-col="Extensions"><span class="status-no" data-i18n="compare.no">No</span></td>
+              <td data-col="Manual hosts"><span class="status-no" data-i18n="compare.no">No</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="compare.r5">Blocks smartphones &amp; tablets on local Wi-Fi</td>
+              <td class="col-featured" data-col="Stits Blocker"><span class="status-yes" data-i18n="compare.yes">Included</span></td>
+              <td data-col="Extensions"><span class="status-no" data-i18n="compare.no">No</span></td>
+              <td data-col="Manual hosts"><span class="status-no" data-i18n="compare.no">No</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="compare.r6">Automatic hosts backup &amp; 1-click restore</td>
+              <td class="col-featured" data-col="Stits Blocker"><span class="status-yes" data-i18n="compare.yes">Included</span></td>
+              <td data-col="Extensions"><span class="status-no">—</span></td>
+              <td data-col="Manual hosts"><span class="status-no" data-i18n="compare.no">No</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="compare.r7">100% local, MIT open-source, zero telemetry</td>
+              <td class="col-featured" data-col="Stits Blocker"><span class="status-yes" data-i18n="compare.yes">Included</span></td>
+              <td data-col="Extensions"><span class="status-partial" data-i18n="compare.partial">Partial</span></td>
+              <td data-col="Manual hosts"><span class="status-yes" data-i18n="compare.yes">Included</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Wi-Fi Mobile DNS 3-Step Guide -->
+    <section id="wifi-dns" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2 data-i18n="wifi.title">Block smartphones in three steps</h2>
+          <p data-i18n="wifi.desc">
+            Point your phone Wi-Fi DNS to your PC local IP and share the exact same blocklist without installing any mobile app.
+          </p>
+        </div>
+
+        <ol class="wifi-steps">
+          <li class="wifi-step" data-reveal data-delay="0">
+            <h3 data-i18n="wifi.s1.title">First, enable Local DNS</h3>
+            <p data-i18n="wifi.s1.desc">
+              Open the Wi-Fi DNS tab inside Stits Blocker and switch the embedded UDP server on. Your PC local IP appears immediately.
+            </p>
+            <code>DNS Listener: 192.168.x.x : UDP 53</code>
+          </li>
+
+          <li class="wifi-step" data-reveal data-delay="60">
+            <h3 data-i18n="wifi.s2.title">Next, set phone Wi-Fi DNS</h3>
+            <p data-i18n="wifi.s2.desc">
+              In your iOS or Android Wi-Fi settings on the same network, switch DNS from Automatic to Manual and enter your PC local IP.
+            </p>
+            <code>Wi-Fi -&gt; Configure DNS -&gt; Manual -&gt; PC IP</code>
+          </li>
+
+          <li class="wifi-step" data-reveal data-delay="120">
+            <h3 data-i18n="wifi.s3.title">Finally, monitor live logs</h3>
+            <p data-i18n="wifi.s3.desc">
+              Watch blocked mobile domains in real time while allowed queries forward cleanly to Cloudflare (1.1.1.1) or Google (8.8.8.8).
+            </p>
+            <code>Blocked -&gt; 0.0.0.0 | Clean -&gt; 1.1.1.1</code>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Security & FAQ -->
+    <section id="security" class="section section--band">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2 data-i18n="trust.title">Auditable security, zero black boxes</h2>
+          <p data-i18n="trust.desc">
+            Every line of Python source code is open under MIT and compiled transparently via GitHub Actions.
+          </p>
+        </div>
+
+        <div class="trust-faq-grid">
+          <div class="trust-panel" data-reveal>
+            <ul class="trust-list">
+              <li>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                <span>
+                  <strong data-i18n="trust.i1.strong">Why Administrator (UAC) is requested:</strong>
+                  <span data-i18n="trust.i1.text">Required solely to edit the Windows hosts file, bind UDP port 53 for local DNS, and manage outbound Firewall rules.</span>
+                </span>
+              </li>
+              <li>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>
+                  <strong data-i18n="trust.i2.strong">Non-destructive hosts editing:</strong>
+                  <span data-i18n="trust.i2.text">Only lines inside STITS_BLOCKER markers are modified, and your original hosts file is backed up on first run.</span>
+                </span>
+              </li>
+              <li>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <span>
+                  <strong data-i18n="trust.i3.strong">Reproducible GitHub Releases:</strong>
+                  <span data-i18n="trust.i3.text">Every Windows .exe binary is built directly by GitHub Actions with a published SHA-256 checksum.</span>
+                </span>
+              </li>
+            </ul>
+
+            <div class="verify-box">
+              <div class="verify-box-label" data-i18n="trust.verify">Verify SHA-256 in PowerShell</div>
+              <code>Get-FileHash .\StitsBlocker.exe -Algorithm SHA256</code>
+            </div>
+          </div>
+
+          <div class="faq-list" data-reveal data-delay="60">
+            <div class="faq-item" data-open="true">
+              <button type="button" class="faq-trigger" aria-expanded="true">
+                <span data-i18n="faq.q1">Will Stits Blocker erase my existing Windows hosts entries?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p data-i18n="faq.a1">No. Stits Blocker creates an initial backup (hosts.stits_original) inside %LOCALAPPDATA%\StitsBlocker\backups and only manages the isolated block between its start and end comment tags.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item" data-open="false">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span data-i18n="faq.q2">Can I restore everything back to default in one click?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p data-i18n="faq.a2">Yes. Use the Settings &amp; Backup tab inside the app to restore the original Windows hosts file and remove all managed block entries instantly.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item" data-open="false">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span data-i18n="faq.q3">Does the local DNS server work outside my home Wi-Fi?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p data-i18n="faq.a3">It is designed strictly for trusted private/home local networks. Only devices on the same Wi-Fi configured with your PC local IP route DNS through Stits Blocker.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item" data-open="false">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span data-i18n="faq.q4">Can I run or compile Stits Blocker from source?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p data-i18n="faq.a4">Yes. Clone the repository with Python 3.11+, install requirements.txt, and run python src/app.py — or run python build_exe.py to compile your own executable locally.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta-band">
+      <div class="container">
+        <div class="cta-card" data-reveal>
+          <div class="cta-copy">
+            <h2 data-i18n="cta.title">Take back your focus.</h2>
+            <p data-i18n="cta.desc">Download the standalone Windows executable or inspect the full Python source code on GitHub.</p>
+          </div>
+          <div class="cta-buttons">
+            <a
+              href="https://github.com/pedrinhomt-cmd/stits-blocker/releases/latest/download/StitsBlocker.exe"
+              class="btn btn-primary"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span data-i18n="cta.download">Download Latest .exe</span>
+            </a>
+            <a
+              href="https://github.com/pedrinhomt-cmd/stits-blocker"
+              class="btn btn-secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <span data-i18n="cta.star">Star on GitHub</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">Stits Blocker — Open-source under the MIT License.</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/pedrinhomt-cmd/stits-blocker/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">Releases</a>
+        <a href="https://github.com/pedrinhomt-cmd/stits-blocker/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.security">Security Policy</a>
+        <a href="https://github.com/pedrinhomt-cmd/stits-blocker/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.contributing">Contributing</a>
+        <a href="https://github.com/pedrinhomt-cmd/stits-blocker/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="footer.license">MIT License</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
